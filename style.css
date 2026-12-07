@@ -7,3 +7,7 @@
 @media(max-width:600px){.intro-note{margin:0 0 4px 12px}.intro-note p{display:none}}
 @media(max-width:360px){.intro h1{font-size:50px}.intro-note .small-flower{font-size:32px}.main-nav a{font-size:12px;padding:9px 10px}.wordmark{font-size:13px;white-space:nowrap}.brand-spark{display:none}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important}}@keyframes sheet-up{from{transform:translateY(50px);opacity:0}to{transform:translateY(0);opacity:1}}
+
+.sparkle-svg{display:block;width:1em;height:1em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:butt;stroke-linejoin:miter}
+
+.year-picker{appearance:none;-webkit-appearance:none;border:0;border-bottom:1px solid var(--line);border-radius:0;color:var(--muted);background-color:transparent;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='m2 2 4 4 4-4' fill='none' stroke='%23697460' stroke-width='1.2'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 5px center;padding:8px 24px 8px 2px;font:inherit;font-size:14px;cursor:pointer;min-height:36px}.year-picker:focus-visible{outline:2px solid var(--olive);outline-offset:3px}@media(max-width:600px){.year-picker{font-size:12px;min-height:28px;padding-top:4px;padding-bottom:4px}}

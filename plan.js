@@ -1,5 +1,5 @@
 export const PLAN = Object.freeze({
-  start: '2026-12-06', end: '2027-12-05',
+  start: '2026-12-06', end: '2029-12-05',
   areaFrom: '2026-12-20', alternateFrom: '2026-12-27',
   timezone: 'Europe/Moscow',
 });

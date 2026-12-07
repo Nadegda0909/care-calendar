@@ -1,4 +1,4 @@
-import { PLAN, todayKey, dayPlan, formatDay, phaseLabel, nextTreatment, monthGrid } from './plan.js';
+import { PLAN, todayKey, dayPlan, formatDay, phaseLabel, nextTreatment, monthGrid } from './plan.js?v=20261207-three-years';
 
 const $ = id => document.getElementById(id);
 const sheet = $('day-sheet');
@@ -17,7 +17,7 @@ function make(tag, className, content) { const el = document.createElement(tag);
 function renderCalendar() {
   const [year, month] = viewed.split('-').map(Number);
   $('month-title').textContent = new Intl.DateTimeFormat('ru-RU', { month: 'long', timeZone:'UTC' }).format(new Date(Date.UTC(year,month-1,1)));
-  $('calendar-year').textContent = year;
+  $('calendar-year').value = String(year);
   $('month-phase').textContent = viewed === '2026-12'
     ? '6–19 декабря: знакомство. С 20 декабря — больше площадь, с 27-го — через вечер при переносимости.'
     : 'Через вечер при переносимости. Около 1 горошины на все лицо; на отдельные участки — меньше.';
@@ -56,7 +56,7 @@ function renderToday() {
   $('today-title').textContent = plan.title;
   const next = nextTreatment(today);
   $('today-description').textContent = !plan.active
-    ? today < PLAN.start ? 'План начнется 6 декабря 2026 года.' : 'Годовой план завершен. Продолжение ухода можно пересмотреть.'
+    ? today < PLAN.start ? 'План начнется 6 декабря 2026 года.' : 'Трехлетний план завершен. Продолжение ухода можно пересмотреть.'
     : plan.treatment ? `${plan.shortDose}. Затем увлажняющий крем.`
       : 'Утром и вечером — увлажнение. Сегодня без ретинола.';
   $('open-today').disabled = !plan.active;
@@ -120,6 +120,7 @@ sheet.querySelector('.sheet-handle').addEventListener('touchstart',event=>{swipe
 sheet.querySelector('.sheet-handle').addEventListener('touchend',event=>{if(swipeY!==null && event.changedTouches[0].clientY-swipeY>45)closeSheet();swipeY=null;},{passive:true});
 $('prev-month').addEventListener('click',()=>{viewed=clampMonth(monthShift(viewed,-1));renderCalendar();});
 $('next-month').addEventListener('click',()=>{viewed=clampMonth(monthShift(viewed,1));renderCalendar();});
+$('calendar-year').addEventListener('change',()=>{viewed=clampMonth(`${$('calendar-year').value}-${viewed.slice(5)}`);renderCalendar();});
 $('jump-today').addEventListener('click',()=>{viewed=clampMonth(today.slice(0,7));renderCalendar();});
 $('open-today').addEventListener('click',()=>openDay(today,$('open-today')));
 function refreshClock() { const fresh=todayKey();if(fresh!==today){today=fresh;renderCalendar();renderToday();if(selected)renderSheet(selected);} }
