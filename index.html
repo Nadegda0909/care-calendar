@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#64744f">
+  <meta name="description" content="Календарь ухода: celimax и увлажнение. План на каждый день и постепенное введение ретинола.">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Календарь ухода</title>
+  <link rel="icon" href="./assets/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <div class="page-shell">
+    <header class="site-header">
+      <a class="wordmark" href="./index.html" aria-label="Календарь ухода, главная">немного<br><strong>заботы о себе</strong><span class="brand-spark" aria-hidden="true">✳</span></a>
+      <nav class="main-nav" aria-label="Основные страницы">
+        <a href="./index.html" aria-current="page">Календарь</a>
+        <a href="./guide.html">Как наносить</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="intro" aria-labelledby="page-title">
+        <div><p class="eyebrow">CELIMAX + УВЛАЖНЕНИЕ</p><h1 id="page-title">календарь<br><strong>ухода</strong></h1></div>
+        <div class="intro-note"><span class="small-flower" aria-hidden="true">✳</span><p>Маленькие шаги.<br>Спокойный ритм.</p></div>
+      </section>
+
+      <section class="today-panel" aria-labelledby="today-label">
+        <div class="today-date"><span id="today-label" class="eyebrow">СЕГОДНЯ</span><strong id="today-date">Загружаем дату…</strong></div>
+        <div class="today-copy"><h2 id="today-title">Твой план на день</h2><p id="today-description">Один день за раз.</p></div>
+        <button id="open-today" class="button button-dark" type="button">План на сегодня</button>
+      </section>
+
+      <section class="calendar-card" aria-label="Календарь ухода по месяцам">
+        <div class="calendar-heading">
+          <div class="month-caption"><p class="eyebrow" id="calendar-year">2026</p><h2 id="month-title" aria-live="polite">Декабрь</h2></div>
+          <div class="month-controls">
+            <button type="button" class="today-jump" id="jump-today">Сегодня</button>
+            <button type="button" class="icon-button" id="prev-month" aria-label="Предыдущий месяц"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m14 6-6 6 6 6"/></svg></button>
+            <button type="button" class="icon-button" id="next-month" aria-label="Следующий месяц"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m10 6 6 6-6 6"/></svg></button>
+          </div>
+        </div>
+        <p id="month-phase" class="month-phase"></p>
+        <div class="weekday-row" aria-hidden="true"><span>ПН</span><span>ВТ</span><span>СР</span><span>ЧТ</span><span>ПТ</span><span>СБ</span><span>ВС</span></div>
+        <div id="calendar-grid" class="calendar-grid" aria-labelledby="month-title"></div>
+        <div class="calendar-legend"><span><i class="legend-treatment" aria-hidden="true"></i>вечер с celimax</span><span><i class="legend-today" aria-hidden="true"></i>сегодня</span><p>Нажми на дату — откроется уход на день</p></div>
+      </section>
+
+      <section class="below-calendar">
+        <div class="next-card"><span class="eyebrow">БЛИЖАЙШЕЕ НАНЕСЕНИЕ</span><h2 id="next-date">—</h2><p id="next-description"></p><button class="text-button" id="open-next" type="button">Посмотреть день</button></div>
+        <a class="guide-card" href="./guide.html"><span class="eyebrow">ВСЕ ПОД РУКОЙ</span><h2>Сколько?<br>В каком порядке?</h2><span class="guide-link">Открыть памятку <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m10 6 6 6-6 6"/></svg></span></a>
+      </section>
+      <noscript><p class="notice">Для переключения месяцев включи JavaScript. <a href="./guide.html">Памятка по нанесению</a> доступна без него.</p></noscript>
+    </main>
+    <footer class="site-footer"><span>06.12.2026 — 05.12.2027</span><span>Время календаря — Москва</span><span>забота, а не гонка</span></footer>
+  </div>
+
+  <dialog id="day-sheet" class="day-sheet" aria-labelledby="sheet-title">
+    <div class="sheet-handle" aria-hidden="true"></div>
+    <button class="sheet-close icon-button" type="button" aria-label="Закрыть подробности"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+    <div class="sheet-scroll"><p class="eyebrow" id="sheet-date"></p><h2 id="sheet-title"></h2><p class="sheet-phase" id="sheet-phase"></p><div id="sheet-content"></div><a class="sheet-guide" href="./guide.html">Открыть памятку по нанесению</a></div>
+  </dialog>
+</body>
+</html>
