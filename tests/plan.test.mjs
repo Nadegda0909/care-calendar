@@ -6,36 +6,49 @@ test('Moscow day changes at Moscow midnight, independently of device timezone',(
   assert.equal(todayKey(new Date('2026-12-06T20:59:59Z')), '2026-12-06');
   assert.equal(todayKey(new Date('2026-12-06T21:00:00Z')), '2026-12-07');
 });
-test('first two weeks preserve the approved four application dates',()=>{
-  const found=[];
-  for(let key=PLAN.start;key<PLAN.areaFrom;key=addDays(key,1))if(dayPlan(key).treatment)found.push(key);
-  assert.deepEqual(found,['2026-12-06','2026-12-09','2026-12-13','2026-12-16']);
-  assert.equal(dayPlan('2026-12-06').trial,true);
-  assert.equal(dayPlan('2026-12-09').shortDose,'Меньше горошины');
+test('the first two weeks after restarting use four application dates', () => {
+  const found = [];
+  for (let key = PLAN.restart; key < PLAN.areaFrom; key = addDays(key, 1)) {
+    if (dayPlan(key).treatment) found.push(key);
+  }
+  assert.equal(daysBetween(PLAN.restart, PLAN.areaFrom), 14);
+  assert.deepEqual(found, ['2026-12-22', '2026-12-25', '2026-12-29', '2027-01-01']);
+  assert.equal(dayPlan('2026-12-22').trial, false);
+  assert.equal(dayPlan('2027-01-01').shortDose, 'Меньше горошины');
 });
-test('larger area week keeps two applications, before alternate nights begin',()=>{
-  assert.equal(dayPlan('2026-12-20').shortDose,'Около 1 горошины');
-  assert.equal(dayPlan('2026-12-20').treatment,true);
-  assert.equal(dayPlan('2026-12-23').treatment,true);
-  assert.equal(dayPlan('2026-12-22').treatment,false);
-  assert.equal(dayPlan('2026-12-26').treatment,false);
-  assert.equal(dayPlan('2026-12-27').treatment,true);
+test('the gap has no applications and earlier calendar dates remain available', () => {
+  assert.equal(dayPlan('2026-12-06').trial, true);
+  assert.equal(dayPlan('2026-12-09').treatment, true);
+  assert.equal(dayPlan('2026-12-13').treatment, true);
+  for (let key = PLAN.pauseFrom; key < PLAN.restart; key = addDays(key, 1)) {
+    assert.equal(dayPlan(key).active, true);
+    assert.equal(dayPlan(key).treatment, false);
+  }
+  assert.equal(nextTreatment('2026-12-14'), PLAN.restart);
 });
-test('544 application evenings across three years including leap day; no consecutive nights',()=>{
+test('larger area week keeps two applications, before alternate nights begin', () => {
+  assert.equal(dayPlan('2027-01-05').shortDose, 'Около 1 горошины');
+  assert.equal(dayPlan('2027-01-05').treatment, true);
+  assert.equal(dayPlan('2027-01-08').treatment, true);
+  assert.equal(dayPlan('2027-01-10').treatment, false);
+  assert.equal(dayPlan('2027-01-11').treatment, false);
+  assert.equal(dayPlan('2027-01-12').treatment, true);
+});
+test('539 application evenings across three years including leap day; no consecutive nights',()=>{
   let total=0; const treatments=[];
   for(let key=PLAN.start;key<=PLAN.end;key=addDays(key,1)){
     total++;
     if(dayPlan(key).treatment)treatments.push(key);
   }
-  assert.equal(total,1096);assert.equal(treatments.length,544);
+  assert.equal(total,1096);assert.equal(treatments.length,539);
   for(let i=1;i<treatments.length;i++)assert.ok(daysBetween(treatments[i-1],treatments[i])>=2);
   const alternating=treatments.filter(key=>key>=PLAN.alternateFrom);
   for(let i=1;i<alternating.length;i++)assert.equal(daysBetween(alternating[i-1],alternating[i]),2);
 });
 test('month and year boundaries do not restart alternation',()=>{
-  assert.equal(dayPlan('2026-12-31').treatment,true);
-  assert.equal(dayPlan('2027-01-01').treatment,false);
-  assert.equal(dayPlan('2027-01-02').treatment,true);
+  assert.equal(dayPlan('2026-12-31').treatment,false);
+  assert.equal(dayPlan('2027-01-01').treatment,true);
+  assert.equal(dayPlan('2027-01-02').treatment,false);
   assert.equal(nextTreatment('2026-12-07'),'2026-12-09');
   assert.equal(nextTreatment('2029-12-06'),null);
   assert.equal(dayPlan('2026-12-05').active,false);

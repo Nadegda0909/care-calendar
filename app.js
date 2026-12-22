@@ -1,4 +1,4 @@
-import { PLAN, todayKey, dayPlan, formatDay, phaseLabel, nextTreatment, monthGrid } from './plan.js?v=20261207-three-years';
+import { PLAN, todayKey, dayPlan, formatDay, phaseLabel, nextTreatment, monthGrid } from './plan.js?v=20261222';
 
 const $ = id => document.getElementById(id);
 const sheet = $('day-sheet');
@@ -18,9 +18,12 @@ function renderCalendar() {
   const [year, month] = viewed.split('-').map(Number);
   $('month-title').textContent = new Intl.DateTimeFormat('ru-RU', { month: 'long', timeZone:'UTC' }).format(new Date(Date.UTC(year,month-1,1)));
   $('calendar-year').value = String(year);
-  $('month-phase').textContent = viewed === '2026-12'
-    ? '6–19 декабря: знакомство. С 20 декабря — больше площадь, с 27-го — через вечер при переносимости.'
-    : 'Через вечер при переносимости. Около 1 горошины на все лицо; на отдельные участки — меньше.';
+  const monthNotes = {
+    '2026-12': '14–21 декабря — увлажнение. С 22 декабря — две недели постепенного введения.',
+    '2027-01': 'До 4 января — постепенное введение. С 5 января можно расширить площадь, с 12 января перейти на режим через вечер при переносимости.',
+  };
+  $('month-phase').textContent = monthNotes[viewed]
+    ?? 'Через вечер при переносимости. Около 1 горошины на все лицо. На отдельные участки — меньше.';
   $('prev-month').disabled = viewed <= PLAN.start.slice(0,7);
   $('next-month').disabled = viewed >= PLAN.end.slice(0,7);
   const grid = $('calendar-grid');
